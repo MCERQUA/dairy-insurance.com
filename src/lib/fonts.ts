@@ -1,17 +1,21 @@
-import { Fraunces, Inter } from "next/font/google";
+import localFont from "next/font/local";
 
-// Body font — Inter (clean, highly legible modern sans for dense coverage copy)
-export const bodyFont = Inter({
-  subsets: ["latin"],
+// Self-hosted latin woff2 (fonts/) instead of next/font/google, which
+// intermittently crashed the Netlify build (loader.js TypeError, exit 2) when
+// Google served a font URL with no extension. Same families, weights, CSS
+// variable names and display as before.
+export const bodyFont = localFont({
+  src: [
+    { path: "./fonts/Inter-400-700.woff2", weight: "400 700", style: "normal" },
+  ],
   variable: "--font-body",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-// Heading font — Fraunces (warm variable serif; editorial, premium, pastoral feel)
-export const headingFont = Fraunces({
-  subsets: ["latin"],
+export const headingFont = localFont({
+  src: [
+    { path: "./fonts/Fraunces-400-900.woff2", weight: "400 900", style: "normal" },
+  ],
   variable: "--font-heading",
-  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
