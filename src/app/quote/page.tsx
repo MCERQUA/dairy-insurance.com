@@ -15,7 +15,7 @@ const trustItems = [
   { icon: ShieldCheck, title: COPY.quote.trustNicheTitle, desc: COPY.quote.trustNicheDesc },
   { icon: Zap, title: "~15-minute quotes", desc: "Real quotes from real markets, fast." },
   { icon: Clock, title: "2-hour claims response", desc: "When a loss hits, you reach a person." },
-  { icon: MapPin, title: "All 50 states", desc: "Licensed nationwide — NPN #8608479." },
+  { icon: MapPin, title: "Most states", desc: "Licensed in most states — NPN #8608479." },
 ];
 
 export default function QuotePage() {

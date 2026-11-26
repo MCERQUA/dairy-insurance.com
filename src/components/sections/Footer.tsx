@@ -34,7 +34,7 @@ export function Footer() {
           <p className="text-cream/70 text-sm leading-relaxed max-w-sm">{COPY.footer.description}</p>
           <div className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
             <ShieldCheck className="h-4 w-4 text-sage-light" />
-            <span className="text-xs font-semibold text-cream/90">NPN #{SITE.npn} · Licensed all 50 states</span>
+            <span className="text-xs font-semibold text-cream/90">NPN #{SITE.npn} · Licensed in most states</span>
           </div>
         </div>
 

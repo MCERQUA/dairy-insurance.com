@@ -13,7 +13,7 @@ export const COPY = {
     h1Lead: "Insurance for working dairies that protects",
     h1Highlight: "the herd, the milk, and the operation",
     subcopy:
-      "Livestock mortality, milking-parlor and barn property, equipment breakdown with milk spoilage, dairy product liability, manure-runoff pollution, workers' comp, and milk-tanker auto — purpose-built for operating dairies that milk cows. A-rated carriers. 15-minute quotes.",
+      "Livestock mortality, milking-parlor and barn property, equipment breakdown with milk spoilage, dairy product liability, manure-runoff pollution, workers' comp, and milk-tanker auto — purpose-built for operating dairies that milk cows. 15-minute quotes.",
     statValue: "Dairy-only",
     statLabel: "Coverage for herds, parlors, creameries, and family dairies",
     imageAlt: "Holstein milking herd in pasture at dawn beside the dairy barn",
@@ -21,9 +21,9 @@ export const COPY = {
   nav: { ariaLabel: "Dairy Insurance home" },
   footer: {
     ctaTitle: "Ready to protect your dairy operation?",
-    ctaSubcopy: "15-minute quotes. 2-hour claims response. Insurance for working dairies that milk cows, nationwide.",
+    ctaSubcopy: "15-minute quotes. 2-hour claims response. Insurance for working dairies that milk cows, in most states.",
     description:
-      "Specialized insurance for operating dairies that milk cows — livestock mortality, dairy property, equipment breakdown and milk spoilage, dairy product liability, manure-runoff pollution, workers' comp, and commercial auto. A division of Contractors Choice Agency — founded 2005, licensed all 50 states.",
+      "Specialized insurance for operating dairies that milk cows — livestock mortality, dairy property, equipment breakdown and milk spoilage, dairy product liability, manure-runoff pollution, workers' comp, and commercial auto. A division of Contractors Choice Agency — founded 2005, licensed in most states.",
   },
   servicesGrid: {
     h2Lead: "Coverage built specifically for",
@@ -42,11 +42,11 @@ export const COPY = {
   coverage: {
     eyebrow: "Where we write",
     h2Lead: "Working-dairy coverage.",
-    h2Highlight: "All 50 states.",
-    lead: "From Wisconsin and California to the Northeast creameries and Southwest desert dairies, Contractors Choice Agency writes dairy insurance in every state where dairy operations run.",
+    h2Highlight: "Most states.",
+    lead: "From Wisconsin and California to the Northeast creameries and Southwest desert dairies, Contractors Choice Agency writes dairy insurance in most states where dairy operations run.",
     imageAlt: "Milking herd, freestall barns, and parlor at a working dairy — national dairy coverage",
     badgeTitle: "National coverage for dairy operations.",
-    badgeSub: "Writing dairy programs in all 50 states since 2005.",
+    badgeSub: "Writing dairy programs in most states since 2005.",
   },
   process: {
     lead: "No two-week back-and-forth. A real conversation, real markets, and a program you can actually understand — built around your herd and operation.",
@@ -68,7 +68,7 @@ export const COPY = {
   servicesPage: {
     metaTitle: "Dairy Insurance Coverage & Services for Working Dairies",
     metaDescription:
-      "Eight lines of insurance built for operating dairies that milk cows: livestock mortality, dairy property, equipment breakdown and milk spoilage, dairy product liability, general liability, workers' comp, commercial auto, and pollution. Licensed all 50 states.",
+      "Eight lines of insurance built for operating dairies that milk cows: livestock mortality, dairy property, equipment breakdown and milk spoilage, dairy product liability, general liability, workers' comp, commercial auto, and pollution. Licensed in most states.",
     h1Lead: "Insurance built line-by-line for",
     h1Highlight: "working dairies",
     lead: "Each policy below addresses a specific exposure on a milking dairy — from the livestock mortality a standard farm policy undervalues to the bulk-tank and spoilage coverage your property program needs to handle correctly.",
@@ -98,7 +98,7 @@ export const COPY = {
   about: {
     metaTitle: "About Dairy Insurance | Contractors Choice Agency",
     metaDescription:
-      "Dairy Insurance is the dairy-focused division of Contractors Choice Agency, founded in 2005 by former contractor Josh Cotner. Livestock mortality, dairy property, equipment breakdown and spoilage, product liability, and pollution for dairies that milk cows. Licensed all 50 states.",
+      "Dairy Insurance is the dairy-focused division of Contractors Choice Agency, founded in 2005 by former contractor Josh Cotner. Livestock mortality, dairy property, equipment breakdown and spoilage, product liability, and pollution for dairies that milk cows. Licensed in most states.",
     h1Lead: "Built by people who know the land,",
     h1Highlight: "for dairy operations",
     lead: "Dairy Insurance is the dairy-focused division of Contractors Choice Agency — founded in 2005 by Josh Cotner, who knows exactly what happens when a livestock-mortality undervaluation or a spoilage exclusion shows up in a claim denial.",
@@ -116,14 +116,14 @@ export const COPY = {
     values: [
       { icon: "HardHat", title: "Operator-first, always", desc: "Josh spent years in the trades before starting the agency. We speak the language of the milking parlor because we know what happens when coverage fails at claim time." },
       { icon: "ShieldCheck", title: "Coverage that closes the gaps", desc: "Livestock undervaluation, equipment and spoilage exclusions, and manure-runoff exposure — we address the risks standard farm markets miss." },
-      { icon: "Award", title: "A-rated markets only", desc: "We shop carriers with the financial strength and agricultural experience to be there when a barn fire, a bulk-tank failure, or a pollution claim hits." },
+      { icon: "Award", title: "Specialty ag markets", desc: "We shop carriers with the financial strength and agricultural experience to be there when a barn fire, a bulk-tank failure, or a pollution claim hits." },
       { icon: "Handshake", title: "Honest, no-pressure advice", desc: "If you don't need a line of coverage, we'll tell you. We earn trust by being straight about what your dairy actually requires." },
     ],
   },
   quote: {
     h1Lead: "Get your",
     h1Highlight: "dairy insurance quote",
-    lead: "Tell us about your herd and operation. We'll shop A-rated specialty ag markets and come back with real quotes in about 15 minutes — no obligation.",
+    lead: "Tell us about your herd and operation. We'll shop specialty ag markets and come back with real quotes in about 15 minutes — no obligation.",
     businessPlaceholder: "Maple Ridge Dairy LLC",
     emailPlaceholder: "janet@mapleridgedairy.com",
     phonePlaceholder: "(608) 555-0100",
@@ -140,17 +140,17 @@ export const COPY = {
     errorMessage: "Something went wrong. Please call us at 844-967-5247.",
   },
   coveragePage: {
-    metaTitle: "Dairy Insurance for Working Dairies — All 50 States",
+    metaTitle: "Dairy Insurance for Working Dairies — Most States",
     metaDescription:
-      "Contractors Choice Agency writes insurance for dairies that milk cows in all 50 states — Wisconsin, California, the Northeast, Pacific Northwest, Southwest, and everywhere dairy operations run.",
+      "Contractors Choice Agency writes insurance for dairies that milk cows in most states — Wisconsin, California, the Northeast, Pacific Northwest, Southwest, and everywhere dairy operations run.",
     h1Lead: "National reach.",
-    h1Highlight: "All 50 states, every dairy market.",
-    lead: "Contractors Choice Agency places dairy insurance programs in all 50 states — from Wisconsin and California to the Northeast creameries and Southwest desert dairies.",
+    h1Highlight: "Most states, every dairy market.",
+    lead: "Contractors Choice Agency places dairy insurance programs in most states — from Wisconsin and California to the Northeast creameries and Southwest desert dairies.",
     sectionTitle: "Dairy regions we serve.",
     nationwideLead:
       "Whether your dairy is in Wisconsin, California, the Northeast, the Great Plains, or anywhere in between — one agent, one coordinated program. NPN #8608479.",
     faqs: [
-      { q: "Do you only insure dairies in certain regions?", a: "No. Contractors Choice Agency is licensed in all 50 states and writes dairy programs for milking operations anywhere in the country — Wisconsin, California, the Northeast, Pacific Northwest, Southwest, Great Plains, and everywhere in between." },
+      { q: "Do you only insure dairies in certain regions?", a: "No. Contractors Choice Agency is licensed in most states and writes dairy programs for milking operations across the country — Wisconsin, California, the Northeast, Pacific Northwest, Southwest, Great Plains, and everywhere in between." },
       { q: "Can you write coverage if we ship milk or haul across state lines?", a: "Yes. We structure programs so your product liability, property, workers' comp, and commercial auto coverage coordinate across state lines without gaps — including milk tankers and feed trucks that cross borders." },
       { q: "Do you understand the specific risks of my state's dairy market?", a: "Yes. We work with specialty ag markets that understand regional differences — Wisconsin and Northeast registered-stock herds, California large-herd water-quality rules, and Southwest desert-dairy lagoon exposure." },
       { q: "Can you coordinate coverage across multiple locations or leased ground?", a: "Yes. If you milk at multiple sites, raise heifers off-site, or lease ground, we build one coordinated program so there are no gaps between owned, leased, and custom operations." },
@@ -200,7 +200,7 @@ export const HOME_FAQS = [
   { q: "What happens during a claim if my herd records are incomplete?", a: "Livestock mortality claims are paid against records — animal ID, breed, value, and sometimes vet history. Incomplete records mean delayed or reduced payments. We help you document the herd properly up front so a claim is paid quickly and at full value." },
   { q: "Are registered and show cattle valued differently than grade cattle?", a: "Yes. Registered, show, and high-genetic animals carry values far above grade cattle and must be insured individually on their merit. Standard mortality pays a flat rate; we schedule high-value animals at their real worth." },
   { q: "Can you insure an organic or grazing-based dairy differently?", a: "Yes. Organic dairies carry the premium value of certified stock and feed, and pasture-based and seasonal dairies have different equipment, labor, and feed profiles. We tailor the program — including organic feed and certified-stock values — to how you actually run the herd." },
-  { q: "Do you write dairy insurance in all 50 states?", a: "Yes. Contractors Choice Agency is licensed in all 50 states and has markets for dairy operations whether your dairy is in Wisconsin, California, the Northeast, or anywhere in between." },
+  { q: "Which states do you write dairy insurance in?", a: "Contractors Choice Agency is licensed in most states and has markets for dairy operations in Wisconsin, California, the Northeast, and many places in between. Call us to confirm your state." },
   { q: "How fast can we get a dairy insurance quote?", a: "Typically 15 minutes on a call. For larger programs with high-value stock or significant equipment we may need a day or two to involve the right markets, but we move fast and tell you the timeline up front." },
   { q: "Will you insure a dairy that's been declined or has prior losses?", a: "Often yes. We have admitted and excess-and-surplus (E&S) markets for dairies declined over manure exposure, a prior barn-fire or mortality loss run, OSHA citations, or other issues. Bring us what you have and we'll find a path." },
   { q: "Should I bundle all my dairy coverage with one program?", a: "Usually yes. Bundling livestock mortality, property, equipment & spoilage, workers' comp, pollution, and auto into one coordinated program closes gaps between policies and is almost always cheaper and cleaner than separate policies from separate carriers." },
@@ -211,11 +211,11 @@ export const HOME_FAQS = [
    ============================================================ */
 export const GENERAL_FAQS = [
   { q: "How much does dairy insurance cost?", a: "Cost is driven by herd size and value, parlor and equipment value, payroll, feed inventory, and loss history. We quote your actual operation in about 15 minutes — never a ballpark from a generic farm form." },
-  { q: "Do you write dairy insurance in all 50 states?", a: "Yes. Contractors Choice Agency is licensed in all 50 states and writes dairy programs nationwide — Wisconsin, California, the Northeast, Pacific Northwest, Southwest, and everywhere dairy operates." },
+  { q: "Which states do you write dairy insurance in?", a: "Contractors Choice Agency is licensed in most states and writes dairy programs in Wisconsin, California, the Northeast, Pacific Northwest, Southwest, and many other dairy regions. Call us to confirm your state." },
   { q: "How fast can we get a quote?", a: "Typically 15 minutes on a call. Larger or higher-value programs may take a day or two to place with the right markets, but we move fast and set expectations up front." },
   { q: "Will you insure a dairy that's been declined or has prior losses?", a: "Often yes. We have admitted and E&S markets for dairies declined over manure exposure, prior loss runs, OSHA citations, or other issues. Bring us your situation and we'll find a market." },
   { q: "Should I bundle all my dairy coverage with one program?", a: "Usually yes. A coordinated program closes gaps between policies and is typically cheaper than separate policies from separate carriers — and far easier to manage at claim time." },
-  { q: "What does an A-rated carrier mean and why does it matter?", a: "A.M. Best ratings reflect a carrier's financial strength and ability to pay claims. We place coverage with A-rated (and A.M. Best A+ where possible) carriers so the coverage is there when a barn fire, bulk-tank failure, or pollution claim hits." },
+  { q: "What does an A-rated carrier mean and why does it matter?", a: "A.M. Best ratings reflect a carrier's financial strength and ability to pay claims, which matters when a barn fire, bulk-tank failure, or pollution claim hits." },
   { q: "Do you insure organic, grazing-based, and raw-milk dairies?", a: "Yes. Organic herds carry premium stock and feed value; pasture-based and seasonal dairies have different equipment and labor profiles; raw-milk and direct-market operations carry added product-liability exposure. We tailor each program accordingly." },
   { q: "How are registered and show cattle valued at claim time?", a: "Registered, show, and high-genetic animals are scheduled individually at their real value — not a flat grade-cattle rate. Proper individual scheduling is what ensures a mortality claim pays what the animal was actually worth." },
   { q: "What information do you need to quote my dairy?", a: "Herd size and breakdown, animal values (especially registered stock), parlor type and milking system, equipment list and values, acreage and feed inventory, payroll and crew size, current coverage, and loss history. The more detail, the more accurate the quote." },

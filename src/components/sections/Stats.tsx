@@ -12,7 +12,7 @@ export function Stats() {
 
       <div className="container-wide relative">
         <FadeIn>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-6 max-w-2xl mx-auto">
             {STATS.map((s) => (
               <div key={s.label} className="text-center">
                 <p className="font-heading font-extrabold text-4xl md:text-5xl text-cream leading-none">

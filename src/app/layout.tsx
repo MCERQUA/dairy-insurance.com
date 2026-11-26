@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: `${SITE.name} | Contractors Choice Agency`,
     description:
-      "Specialized insurance for dairies that milk cows — livestock mortality, milking parlor & barn property, equipment breakdown with milk spoilage, product liability, manure-runoff pollution, workers' comp, and commercial auto. Licensed all 50 states. 15-min quotes.",
+      "Specialized insurance for dairies that milk cows — livestock mortality, milking parlor & barn property, equipment breakdown with milk spoilage, product liability, manure-runoff pollution, workers' comp, and commercial auto. Licensed in most states. 15-min quotes.",
     images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: `${SITE.name} — coverage for working dairies` }],
   },
   twitter: {

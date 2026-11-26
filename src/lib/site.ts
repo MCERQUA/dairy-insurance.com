@@ -8,7 +8,7 @@ export const SITE = {
   url: "https://dairy-insurance.com",
   tagline: "Insurance for Working Dairies That Milk Cows",
   description:
-    "Specialized commercial insurance for operating dairies that milk cows — dairy cattle & livestock mortality, milking parlors and barns, bulk-tank and chiller equipment breakdown with milk spoilage, dairy product liability, manure and runoff pollution, workers' comp, commercial auto for milk tankers, and crop/feed. Licensed all 50 states.",
+    "Specialized commercial insurance for operating dairies that milk cows — dairy cattle & livestock mortality, milking parlors and barns, bulk-tank and chiller equipment breakdown with milk spoilage, dairy product liability, manure and runoff pollution, workers' comp, commercial auto for milk tankers, and crop/feed. Licensed in most states.",
   phone: "844-967-5247",
   phoneAlt: "855-336-7189",
   phoneHref: "tel:+18449675247",
@@ -26,7 +26,7 @@ export const SITE = {
   hours: "Mon–Fri 8am–5pm (MST)",
   claimsSla: "2-hour claims response",
   quoteSla: "15-minute quote turnaround",
-  statesLicensed: "All 50 states",
+  statesLicensed: "Most states",
 } as const;
 
 // Niche nouns used in headings, metadata, and component copy
@@ -144,17 +144,15 @@ export const LOCATIONS = [
 ] as const;
 
 export const CREDENTIALS = [
-  { label: "Licensed in all 50 states", icon: "MapPin" },
+  { label: "Licensed in most states", icon: "MapPin" },
   { label: "Founded 2005 — 20+ years", icon: "CalendarCheck" },
   { label: "Dairy-knowledgeable agents", icon: "HardHat" },
   { label: "15-minute quote turnaround", icon: "Timer" },
   { label: "2-hour claims response", icon: "Zap" },
-  { label: "A.M. Best A+ carrier partners", icon: "Award" },
 ] as const;
 
 export const STATS = [
   { value: 20, suffix: "+", label: "Years insuring dairy and livestock operations", prefix: "" },
   { value: 15, suffix: " min", label: "Average quote turnaround", prefix: "" },
-  { value: 50, suffix: "", label: "States licensed & writing", prefix: "" },
 ] as const;
 

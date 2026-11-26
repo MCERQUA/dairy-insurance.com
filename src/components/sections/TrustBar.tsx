@@ -11,7 +11,7 @@ export function TrustBar() {
     <section className="relative bg-white border-y border-adobe">
       <div className="container-wide py-6 md:py-8">
         <FadeIn>
-          <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-5">
+          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-5">
             {CREDENTIALS.map((c) => {
               const Icon = ICONS[c.icon as keyof typeof ICONS] ?? MapPin;
               return (
