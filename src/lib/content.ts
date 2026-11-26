@@ -14,8 +14,8 @@ export const COPY = {
     h1Highlight: "the herd, the milk, and the operation",
     subcopy:
       "Livestock mortality, milking-parlor and barn property, equipment breakdown with milk spoilage, dairy product liability, manure-runoff pollution, workers' comp, and milk-tanker auto — purpose-built for operating dairies that milk cows. A-rated carriers. 15-minute quotes.",
-    statValue: "240+",
-    statLabel: "Dairy operations insured — herds, parlors, creameries, and family dairies",
+    statValue: "Dairy-only",
+    statLabel: "Coverage for herds, parlors, creameries, and family dairies",
     imageAlt: "Holstein milking herd in pasture at dawn beside the dairy barn",
   },
   nav: { ariaLabel: "Dairy Insurance home" },
@@ -115,7 +115,7 @@ export const COPY = {
     valuesTitle: "Four things we won't compromise on.",
     timeline: [
       { year: "2005", title: "Contractors Choice Agency founded", desc: "Josh Cotner opens CCA in Chandler, AZ, after years working in the trades — built to insure producers, contractors, and operators the right way." },
-      { year: "15 yrs", title: "Expanded to specialty agricultural markets", desc: "After placing programs for dozens of specialty contractor and trade categories, CCA extends expertise to dairy and livestock operations with unique risk profiles." },
+      { year: "15 yrs", title: "Expanded to specialty agricultural markets", desc: "After placing programs for specialty contractor and trade categories, CCA extends expertise to dairy and livestock operations with unique risk profiles." },
       { year: "Today", title: "Dedicated dairy division", desc: "Dairy Insurance focuses CCA's expertise on dairy producers — operations where livestock mortality, parlors and bulk tanks, spoilage, and manure exposure are the real risks." },
     ],
     values: [

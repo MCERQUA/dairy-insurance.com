@@ -153,7 +153,6 @@ export const CREDENTIALS = [
 ] as const;
 
 export const STATS = [
-  { value: 240, suffix: "+", label: "Dairy operations insured nationwide", prefix: "" },
   { value: 20, suffix: "+", label: "Years insuring dairy and livestock operations", prefix: "" },
   { value: 15, suffix: " min", label: "Average quote turnaround", prefix: "" },
   { value: 50, suffix: "", label: "States licensed & writing", prefix: "" },
