@@ -51,11 +51,6 @@ export const COPY = {
   process: {
     lead: "No two-week back-and-forth. A real conversation, real markets, and a program you can actually understand — built around your herd and operation.",
   },
-  testimonials: {
-    eyebrow: "From dairy producers",
-    h2Lead: "Dairies that found",
-    h2Highlight: "coverage that actually pays",
-  },
   finalCta: {
     h2Lead: "Protect Your Dairy Operation",
     h2Highlight: "with coverage built for the herd.",
