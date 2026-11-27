@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { SITE } from "@/lib/site";
 import { US_STATES, QUOTE_SERVICE_TYPES, YEARS_OPTIONS, COPY } from "@/lib/content";
+import AcordYnStep from "@/components/AcordYnStep";
+import { validateYnStep, ynStepPayload } from "@/lib/acordYnSpec";
 import { CheckCircle2, ShieldCheck, ArrowRight, Phone, Clock, Zap, MapPin } from "lucide-react";
 
 const WEBHOOK_URL = `https://josh.jam-bot.com/social-api/api/leads/webhook/netlify?tenant=josh&site=${SITE.domain}`;
@@ -26,6 +28,18 @@ export default function QuotePage() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  // ACORD 125/126 underwriting block (step 2): canonical names, see src/lib/acordYnSpec.ts.
+  // Kept apart from formData so every existing field and its payload key stays as before.
+  const [step, setStep] = useState(1);
+  const [ynVals, setYnVals] = useState<Record<string, string>>({});
+  const [ynMsg, setYnMsg] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const setYnVal = (k: string, v: string) => setYnVals((prev) => ({ ...prev, [k]: v }));
+  const nextFromBasics = () => {
+    if (formRef.current && !formRef.current.reportValidity()) return;
+    setStep(2);
+    formRef.current?.scrollIntoView({ block: "start" });
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -34,17 +48,25 @@ export default function QuotePage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (formData["bot-field"]) return;
+    if (step === 1) { nextFromBasics(); return; }
+    const ynProblem = validateYnStep(ynVals);
+    if (ynProblem) {
+      setYnMsg(ynProblem.msg);
+      document.getElementById(`f-${ynProblem.key}`)?.focus();
+      return;
+    }
+    setYnMsg("");
     setSubmitting(true);
     setError("");
     try {
       let stored = false;
       try {
-        const res = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ form_name: "quote", source: SITE.domain, ...formData }) });
+        const res = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ form_name: "quote", source: SITE.domain, ...formData, ...ynStepPayload(ynVals) }) });
         // The webhook answers 200 with stored:false when it did not store the lead.
         if (res.ok) { const j = await res.json().catch(() => null); stored = !!(j && j.ok === true && j.stored !== false); }
       } catch { /* fall through to Netlify Forms */ }
       if (!stored) {
-        const fb = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ "form-name": "quote", ...formData }).toString() });
+        const fb = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ "form-name": "quote", ...formData, ...ynStepPayload(ynVals) }).toString() });
         if (!fb.ok) throw new Error(String(fb.status));
       }
       setSubmitted(true);
@@ -108,10 +130,11 @@ export default function QuotePage() {
                   </FadeIn>
                 ) : (
                   <FadeIn>
-                    <form name="quote" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit} className="rounded-3xl bg-white border border-adobe shadow-card p-7 md:p-9 space-y-5">
+                    <form ref={formRef} name="quote" data-netlify="true" netlify-honeypot="bot-field" onSubmit={handleSubmit} className="rounded-3xl bg-white border border-adobe shadow-card p-7 md:p-9 space-y-5">
                       <input type="hidden" name="form-name" value="quote" />
                       <input name="bot-field" type="hidden" value={formData["bot-field"]} onChange={handleChange} className="hidden" />
 
+                      <div className={step === 1 ? "space-y-5" : "hidden"}>
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div><label htmlFor="name" className={labelClass}>Full name *</label><input id="name" name="name" type="text" required value={formData.name} onChange={handleChange} placeholder="Jane Smith" className={inputClass} /></div>
                         <div><label htmlFor="businessName" className={labelClass}>Business name *</label><input id="businessName" name="businessName" type="text" required value={formData.businessName} onChange={handleChange} placeholder={COPY.quote.businessPlaceholder} className={inputClass} /></div>
@@ -153,10 +176,6 @@ export default function QuotePage() {
                         <input type="text" name="zip" value={formData.zip} onChange={(e) => setFormData({ ...formData, zip: e.target.value })} className={inputClass} />
                       </div>
                       <div>
-                        <label className={labelClass}>Federal Employer ID Number (FEIN)</label>
-                        <input type="text" name="fein" value={formData.fein} onChange={(e) => setFormData({ ...formData, fein: e.target.value })} className={inputClass} />
-                      </div>
-                      <div>
                         <label className={labelClass}>Year business started</label>
                         <input type="number" name="year_business_started" value={formData.year_business_started} onChange={(e) => setFormData({ ...formData, year_business_started: e.target.value })} className={inputClass} />
                       </div>
@@ -176,14 +195,30 @@ export default function QuotePage() {
                         <label className={labelClass}>Prior policy expiration date</label>
                         <input type="date" name="prior_policy_expiration" value={formData.prior_policy_expiration} onChange={(e) => setFormData({ ...formData, prior_policy_expiration: e.target.value })} className={inputClass} />
                       </div>
-
+                      </div>
+                      {step === 2 && (
+                        <div className="space-y-5">
+                          <h2 className="font-heading font-extrabold text-espresso text-xl">Underwriting &amp; loss history</h2>
+                          <AcordYnStep vals={ynVals} setVal={setYnVal} />
+                          {ynMsg && <p role="alert" className="text-red-600 text-sm font-medium">{ynMsg}</p>}
+                        </div>
+                      )}
 
                       {error && <p className="text-red-600 text-sm font-medium">{error}</p>}
 
                       <p className="text-xs text-center text-mocha/70">No spam. No commitment. We'll only contact you about your quote.</p>
-                      <button type="submit" disabled={submitting} className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-clay-gradient text-white font-heading font-bold rounded-full shadow-warm hover:shadow-warm-lg hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:cursor-not-allowed">
-                        {submitting ? "Sending…" : "Request my free quote"}{!submitting && <ArrowRight className="h-5 w-5" />}
-                      </button>
+                      {step === 1 ? (
+                        <button type="button" onClick={nextFromBasics} className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-clay-gradient text-white font-heading font-bold rounded-full shadow-warm hover:shadow-warm-lg hover:-translate-y-0.5 transition-all">
+                          Next: underwriting questions<ArrowRight className="h-5 w-5" />
+                        </button>
+                      ) : (
+                        <div className="flex gap-3">
+                          <button type="button" onClick={() => setStep(1)} className="min-h-12 px-6 py-4 border border-adobe text-espresso font-heading font-bold rounded-full hover:bg-cream transition-all">Back</button>
+                          <button type="submit" disabled={submitting} className="flex-1 flex items-center justify-center gap-2 px-8 py-4 bg-clay-gradient text-white font-heading font-bold rounded-full shadow-warm hover:shadow-warm-lg hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+                            {submitting ? "Sending…" : "Request my free quote"}{!submitting && <ArrowRight className="h-5 w-5" />}
+                          </button>
+                        </div>
+                      )}
 </form>
                   </FadeIn>
                 )}
